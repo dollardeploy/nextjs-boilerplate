@@ -44,3 +44,17 @@ generated `CRON_SECRET`. Requests without `Authorization: Bearer $CRON_SECRET` g
 ```bash
 curl https://your-app.example.com/api/cron -H "Authorization: Bearer $CRON_SECRET"
 ```
+
+## Email
+
+`app/api/mail/route.ts` sends the landing page's form over SMTP with nodemailer. Set these
+env vars to enable it (the form stays disabled until the first three are set):
+
+| Var             | Default       |                                       |
+| --------------- | ------------- | ------------------------------------- |
+| `SMTP_HOST`     | —             | required                              |
+| `SMTP_USER`     | —             | required                              |
+| `SMTP_PASSWORD` | —             | required                              |
+| `SMTP_PORT`     | `587`         | `465` uses implicit TLS               |
+| `SMTP_FROM`     | `SMTP_USER`   | sender address                        |
+| `SMTP_TO`       | `SMTP_USER`   | recipient; the visitor is Reply-To    |

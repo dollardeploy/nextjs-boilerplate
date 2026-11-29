@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { connection } from "next/server";
+import { smtpConfig } from "./api/mail/smtp";
+import { MailForm } from "./mail-form";
 import { PixelLaunch } from "./pixel-launch";
 
 const DEPLOY_URL = "https://dollardeploy.com/r/nextjs-boilerplate";
@@ -76,6 +78,12 @@ async function ServerFacts() {
   );
 }
 
+// Env is read per request, so the form enables itself once SMTP_* vars are set.
+async function MailSection() {
+  await connection();
+  return <MailForm enabled={smtpConfig() !== null} />;
+}
+
 export default function Home() {
   return (
     <div className="mx-auto flex min-h-svh max-w-6xl flex-col overflow-x-clip px-5 sm:px-10">
@@ -144,6 +152,16 @@ export default function Home() {
               <ServerFacts />
             </div>
           </div>
+        </section>
+
+        <section className="grid gap-12 border-t border-border py-16 md:grid-cols-2">
+          <div>
+            <h2 className="text-2xl font-medium tracking-[-0.04em]">Send an email.</h2>
+            <p className="mt-2 text-secondary">
+              Posts to /api/mail, which sends it over SMTP with nodemailer.
+            </p>
+          </div>
+          <MailSection />
         </section>
 
         <section className="grid border-t border-border sm:grid-cols-2 lg:grid-cols-4">
